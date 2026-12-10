@@ -1,0 +1,6 @@
+{
+  "name": "Backyard Pizza Cafe",
+  "description": "Stone-fired 18-inch New York pizza, Turkish oven pide, homemade doner kebab, pasta, and traditional cafe desserts on Avenue Z in Brooklyn.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
