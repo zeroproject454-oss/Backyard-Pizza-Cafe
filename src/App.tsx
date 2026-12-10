@@ -236,7 +236,7 @@ export default function App() {
                 <div className="group relative w-full min-h-[340px] sm:min-h-[420px] lg:min-h-[500px] border border-[#FFFCEC]/15 bg-[#141312] overflow-hidden">
                   <img
                     src={HERO_IMAGE}
-                    alt="Stone-fired Backyard Pizza Cafe artisan pizza with blistered leopard-spotted crust, melted fresh mozzarella, crisp curled pepperoni, and fresh basil on dark volcanic slate"
+                    alt="Backyard Pizza Cafe 18-inch pepperoni pizza with melted mozzarella and golden crust"
                     referrerPolicy="no-referrer"
                     loading="eager"
                     decoding="sync"
@@ -255,7 +255,7 @@ export default function App() {
                         Fresh From the Stone Deck · 18-Inch Pie
                       </p>
                       <p className="mt-0.5 font-serif text-[20px] sm:text-[22px] text-[#FFFCEC]">
-                        Pepperoni &amp; Fresh Basil Margherita
+                        Classic Pepperoni Pizza
                       </p>
                     </div>
                     <a
@@ -650,7 +650,7 @@ export default function App() {
                 <div className="group relative w-full min-h-[340px] lg:min-h-[480px] border border-[#0D0D0D]/14 overflow-hidden bg-[#141312]">
                   <img
                     src={BACKYARD_IMAGE}
-                    alt="Cozy family backyard patio at Backyard Pizza Cafe with warm string lights, wooden dining tables, and a kids play area featuring a bounce house and ball pit"
+                    alt="Backyard Pizza Cafe enclosed backyard patio lounge in Sheepshead Bay, Brooklyn with wooden armchairs, dining tables, and Brooklyn mural"
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
@@ -672,7 +672,7 @@ export default function App() {
                 <div className="group relative w-full min-h-[340px] lg:min-h-[480px] border border-[#FFFCEC]/14 overflow-hidden bg-[#141312]">
                   <img
                     src={STORY_IMAGE}
-                    alt="Pistachio baklava, creamy hummus with crispy falafel, warm stone-baked flatbread, and traditional Turkish coffee in a hammered copper cezve"
+                    alt="Backyard Pizza Cafe storefront at 2113 Avenue Z in Brooklyn, NY"
                     referrerPolicy="no-referrer"
                     loading="lazy"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"

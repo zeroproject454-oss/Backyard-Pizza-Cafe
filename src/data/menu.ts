@@ -52,9 +52,10 @@ export const RESTAURANT_INFO = {
   taxRate: 0.08875,
 };
 
-export const HERO_IMAGE = '/src/assets/images/hero_backyard_pizza_1796925128443.jpg';
-export const STORY_IMAGE = '/src/assets/images/story_craft_mezze_baklava_1796925133285.jpg';
-export const BACKYARD_IMAGE = '/src/assets/images/backyard_family_patio_1796933074151.jpg';
+// 100% Real Backyard Pizza Cafe Business Photographs (2113 Avenue Z, Brooklyn)
+export const HERO_IMAGE = '/src/assets/real/slice_hero.jpg';
+export const BACKYARD_IMAGE = '/src/assets/real/real_7.jpg';
+export const STORY_IMAGE = '/src/assets/real/real_1.jpg';
 
 export const MENU_CATEGORIES: Array<'All' | MenuCategory> = [
   'All',
@@ -67,24 +68,54 @@ export const MENU_CATEGORIES: Array<'All' | MenuCategory> = [
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
-  // Featured Signature Trio — Pizza + Turkish Classics (Iskender Kebab & Homemade Gyro Doner)
+  // Featured Real Photo Trio (Signature Selections)
   {
-    id: 'backyard-special-pizza',
-    name: 'Backyard Special Pizza',
+    id: 'margherita-pizza',
+    name: 'Margherita Pizza',
     category: 'Pizza',
-    price: 30.0,
+    price: 22.0,
     description:
-      'Seared beef filet strips, charred roasted peppers, heirloom tomatoes, roasted garlic, and bubbling mozzarella on our 18-inch stone-fired crust.',
-    note: 'House Signature · 18" Pie',
-    image: '/src/assets/images/dish_backyard_special_1796925130948.jpg',
+      'San Marzano tomato sauce, hand-pulled fresh mozzarella, fragrant sweet basil leaves, and finished with cold-pressed olive oil.',
+    note: '18" Hand-Tossed',
+    image: '/src/assets/real/real_4.jpg',
     featured: true,
-    spotlight: true,
     options: [
       { label: '18" Large Pie', priceDelta: 0 },
-      { label: '18" Well-Done Crust', priceDelta: 0 },
-      { label: 'Add Extra Fresh Mozzarella', priceDelta: 3.5 },
+      { label: 'Well-Done Blistered Crust', priceDelta: 0 },
     ],
   },
+  {
+    id: 'lahmacun',
+    name: 'Lahmacun',
+    category: 'Oven Specials',
+    price: 6.0,
+    description:
+      'Paper-thin Turkish flatbread topped with finely minced spiced halal beef, ripe tomatoes, sweet red pepper, and parsley. Served with fresh lemon and salad.',
+    note: 'Turkish Stone Oven',
+    image: '/src/assets/real/real_5.jpg',
+    featured: true,
+    options: [
+      { label: 'Single Piece', priceDelta: 0 },
+      { label: 'Pair (2 Pieces)', priceDelta: 6.0 },
+    ],
+  },
+  {
+    id: 'cheese-pizza',
+    name: 'Classic Cheese Pizza',
+    category: 'Pizza',
+    price: 18.0,
+    description:
+      'Hand-tossed 18-inch New York pie layered with slow-simmered crushed tomato sauce, whole-milk mozzarella, and extra-virgin olive oil.',
+    note: '18" Hand-Tossed',
+    image: '/src/assets/real/real_6.jpg',
+    featured: true,
+    options: [
+      { label: '18" Large Pie', priceDelta: 0 },
+      { label: 'Add Fresh Basil & Garlic', priceDelta: 2.0 },
+    ],
+  },
+
+  // Turkish Grill & Pizza Menu Spotlight Items
   {
     id: 'iskender-kebab',
     name: 'Iskender Kebab',
@@ -93,8 +124,6 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       'Thinly carved homemade halal beef doner layered over warm diced pita, glazed in spiced tomato sauce and sizzling browned butter with velvety Turkish yogurt.',
     note: 'Turkish Signature · Platter',
-    image: '/src/assets/images/dish_iskender_kebab_1796925131348.jpg',
-    featured: true,
     spotlight: true,
     options: [
       { label: 'Standard Platter', priceDelta: 0 },
@@ -110,40 +139,25 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       'House-stacked seasoned halal beef and lamb carved fresh from the vertical spit, served with aromatic rice pilaf, charred tomato, grilled pepper, and warm bread.',
     note: 'Turkish Signature · Carved to Order',
-    image: '/src/assets/images/dish_homemade_gyro_1796933073860.jpg',
-    featured: true,
     spotlight: true,
     options: [
       { label: 'Large Platter', priceDelta: 0 },
       { label: 'Gyro Doner Platter with Salad', priceDelta: 1.1 },
     ],
   },
-
-  // Pizza
   {
-    id: 'cheese-pizza',
-    name: 'Classic Cheese Pizza',
+    id: 'backyard-special-pizza',
+    name: 'Backyard Special Pizza',
     category: 'Pizza',
-    price: 18.0,
+    price: 30.0,
     description:
-      'Hand-tossed 18-inch New York pie layered with slow-simmered crushed tomato sauce, whole-milk mozzarella, and extra-virgin olive oil.',
-    note: '18" Hand-Tossed',
+      'Seared halal beef filet strips, charred roasted peppers, heirloom tomatoes, roasted garlic, and bubbling mozzarella on our 18-inch stone-fired crust.',
+    note: 'House Signature · 18" Pie',
+    spotlight: true,
     options: [
       { label: '18" Large Pie', priceDelta: 0 },
-      { label: 'Add Fresh Basil & Garlic', priceDelta: 2.0 },
-    ],
-  },
-  {
-    id: 'margherita-pizza',
-    name: 'Margherita Pizza',
-    category: 'Pizza',
-    price: 22.0,
-    description:
-      'San Marzano tomato sauce, hand-pulled fresh mozzarella, fragrant sweet basil leaves, and finished with cold-pressed olive oil.',
-    note: '18" Hand-Tossed',
-    options: [
-      { label: '18" Large Pie', priceDelta: 0 },
-      { label: 'Well-Done Blistered Crust', priceDelta: 0 },
+      { label: '18" Well-Done Crust', priceDelta: 0 },
+      { label: 'Add Extra Fresh Mozzarella', priceDelta: 3.5 },
     ],
   },
   {
@@ -154,19 +168,33 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       'Crisp curled halal beef pepperoni layered generously over bubbling whole-milk mozzarella and house red sauce.',
     note: 'House Favorite · 18" Pie',
+    image: '/src/assets/real/slice_hero.jpg',
     spotlight: true,
     options: [
       { label: '18" Large Pie', priceDelta: 0 },
       { label: 'Double Pepperoni', priceDelta: 3.5 },
     ],
   },
+
+  // Pizza
   {
     id: 'fresh-mozzarella-pizza',
     name: 'Fresh Mozzarella Pizza',
     category: 'Pizza',
     price: 22.0,
     description:
-      'Rich plum tomato base crowned with thick medallions of creamy fresh mozzarella, oregano, and grated aged Pecorino.',
+      'Rich plum tomato base crowned with thick medallions of creamy fresh mozzarella, sweet basil, oregano, and olive oil.',
+    image: '/src/assets/real/real_3.jpg',
+    options: [{ label: '18" Large Pie', priceDelta: 0 }],
+  },
+  {
+    id: 'chicken-mushroom-pizza',
+    name: 'Chicken Mushroom Pizza',
+    category: 'Pizza',
+    price: 22.0,
+    description:
+      'Diced roasted halal chicken, sautéed button mushrooms, fresh tomatoes, herbs, and bubbling whole-milk mozzarella.',
+    image: '/src/assets/real/real_2.jpg',
     options: [{ label: '18" Large Pie', priceDelta: 0 }],
   },
   {
@@ -175,7 +203,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Pizza',
     price: 22.0,
     description:
-      'Tender roasted chicken breast tossed in tangy house buffalo glaze with melted mozzarella and cooling ranch drizzle.',
+      'Tender roasted halal chicken breast tossed in tangy house buffalo glaze with melted mozzarella and cooling ranch drizzle.',
     options: [
       { label: '18" Large Pie', priceDelta: 0 },
       { label: 'Chicken BBQ Style', priceDelta: 0 },
@@ -214,24 +242,10 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       'Hand-stretched boat-shaped Turkish flatbread baked crisp in our stone deck oven with spiced ground beef, sliced sucuk sausage, and melted kashkaval cheese.',
     note: 'Stone Oven · Brushed with Butter',
-    image: '/src/assets/images/dish_turkish_pide_1796925131152.jpg',
     options: [
       { label: 'Classic Mix', priceDelta: 0 },
       { label: 'With Organic Egg Yolk', priceDelta: 2.0 },
       { label: 'Extra Kashkaval Cheese', priceDelta: 2.5 },
-    ],
-  },
-  {
-    id: 'lahmacun',
-    name: 'Lahmacun',
-    category: 'Oven Specials',
-    price: 6.0,
-    description:
-      'Paper-thin Turkish flatbread topped with finely minced spiced beef, ripe tomatoes, sweet red pepper, and parsley. Served with fresh lemon.',
-    note: 'Traditional Street Bake',
-    options: [
-      { label: 'Single Piece', priceDelta: 0 },
-      { label: 'Pair (2 Pieces)', priceDelta: 6.0 },
     ],
   },
   {
@@ -279,7 +293,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Kebabs & Gyros',
     price: 19.9,
     description:
-      'Hand-minced lamb and beef blended with Aleppo red pepper and char-grilled on wide iron skewers over open flame.',
+      'Hand-minced halal lamb and beef blended with Aleppo red pepper and char-grilled on wide iron skewers over open flame.',
     note: 'Charcoal Grilled',
     options: [
       { label: 'Platter with Rice & Grilled Veggies', priceDelta: 0 },
@@ -367,7 +381,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Pasta',
     price: 12.0,
     description:
-      'Golden breaded chicken cutlet crowned with marinara and melted mozzarella over pasta.',
+      'Golden breaded halal chicken cutlet crowned with marinara and melted mozzarella over pasta.',
     options: [
       { label: 'Chicken Parm Pasta', priceDelta: 0 },
       { label: 'Meatball Parm Pasta', priceDelta: 0 },
