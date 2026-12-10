@@ -20,6 +20,7 @@ export interface MenuItem {
   note?: string;
   image?: string;
   featured?: boolean;
+  spotlight?: boolean;
   options?: DishOption[];
 }
 
@@ -31,6 +32,9 @@ export interface CartItem {
   quantity: number;
   notes?: string;
 }
+
+export const SLICE_ORDER_URL =
+  'https://slicelife.com/restaurants/ny/brooklyn/11235/backyard-pizza-cafe/menu';
 
 export const RESTAURANT_INFO = {
   name: 'Backyard Pizza Cafe',
@@ -45,26 +49,25 @@ export const RESTAURANT_INFO = {
     { days: 'Friday – Saturday', hours: '10:30 AM – 11:00 PM' },
     { days: 'Sunday', hours: '10:30 AM – 11:00 PM' },
   ],
-  freeDeliveryThreshold: 35,
-  deliveryFee: 3.5,
   taxRate: 0.08875,
 };
 
 export const HERO_IMAGE = '/src/assets/images/hero_backyard_pizza_1796925128443.jpg';
 export const STORY_IMAGE = '/src/assets/images/story_craft_mezze_baklava_1796925133285.jpg';
+export const BACKYARD_IMAGE = '/src/assets/images/backyard_family_patio_1796933074151.jpg';
 
 export const MENU_CATEGORIES: Array<'All' | MenuCategory> = [
   'All',
   'Pizza',
-  'Oven Specials',
   'Kebabs & Gyros',
+  'Oven Specials',
   'Pasta',
   'Breakfast & Mezze',
   'Desserts & Drinks',
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
-  // Featured Signature Trio (with custom studio food photography)
+  // Featured Signature Trio — Pizza + Turkish Classics (Iskender Kebab & Homemade Gyro Doner)
   {
     id: 'backyard-special-pizza',
     name: 'Backyard Special Pizza',
@@ -75,26 +78,11 @@ export const MENU_ITEMS: MenuItem[] = [
     note: 'House Signature · 18" Pie',
     image: '/src/assets/images/dish_backyard_special_1796925130948.jpg',
     featured: true,
+    spotlight: true,
     options: [
       { label: '18" Large Pie', priceDelta: 0 },
       { label: '18" Well-Done Crust', priceDelta: 0 },
       { label: 'Add Extra Fresh Mozzarella', priceDelta: 3.5 },
-    ],
-  },
-  {
-    id: 'mix-pide',
-    name: 'Mix Pide',
-    category: 'Oven Specials',
-    price: 16.0,
-    description:
-      'Hand-stretched boat-shaped Turkish flatbread baked crisp in our stone deck oven with spiced ground beef, sliced sucuk sausage, and melted kashkaval cheese.',
-    note: 'Stone Oven · Brushed with Butter',
-    image: '/src/assets/images/dish_turkish_pide_1796925131152.jpg',
-    featured: true,
-    options: [
-      { label: 'Classic Mix', priceDelta: 0 },
-      { label: 'With Organic Egg Yolk', priceDelta: 2.0 },
-      { label: 'Extra Kashkaval Cheese', priceDelta: 2.5 },
     ],
   },
   {
@@ -103,14 +91,31 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Kebabs & Gyros',
     price: 21.0,
     description:
-      'Thinly carved homemade beef doner layered over warm diced pita, glazed in spiced tomato sauce and sizzling browned butter with velvety Turkish yogurt.',
-    note: 'Chef Favorite · Platter',
+      'Thinly carved homemade halal beef doner layered over warm diced pita, glazed in spiced tomato sauce and sizzling browned butter with velvety Turkish yogurt.',
+    note: 'Turkish Signature · Platter',
     image: '/src/assets/images/dish_iskender_kebab_1796925131348.jpg',
     featured: true,
+    spotlight: true,
     options: [
       { label: 'Standard Platter', priceDelta: 0 },
       { label: 'Extra Doner Carving', priceDelta: 5.0 },
       { label: 'Extra Roasted Pepper & Yogurt', priceDelta: 2.0 },
+    ],
+  },
+  {
+    id: 'homemade-gyro-doner',
+    name: 'Homemade Gyro (Doner) Large',
+    category: 'Kebabs & Gyros',
+    price: 19.9,
+    description:
+      'House-stacked seasoned halal beef and lamb carved fresh from the vertical spit, served with aromatic rice pilaf, charred tomato, grilled pepper, and warm bread.',
+    note: 'Turkish Signature · Carved to Order',
+    image: '/src/assets/images/dish_homemade_gyro_1796933073860.jpg',
+    featured: true,
+    spotlight: true,
+    options: [
+      { label: 'Large Platter', priceDelta: 0 },
+      { label: 'Gyro Doner Platter with Salad', priceDelta: 1.1 },
     ],
   },
 
@@ -147,8 +152,9 @@ export const MENU_ITEMS: MenuItem[] = [
     category: 'Pizza',
     price: 22.0,
     description:
-      'Crisp curled pepperoni layered generously over bubbling whole-milk mozzarella and house red sauce.',
-    note: 'Most Ordered',
+      'Crisp curled halal beef pepperoni layered generously over bubbling whole-milk mozzarella and house red sauce.',
+    note: 'House Favorite · 18" Pie',
+    spotlight: true,
     options: [
       { label: '18" Large Pie', priceDelta: 0 },
       { label: 'Double Pepperoni', priceDelta: 3.5 },
@@ -201,6 +207,21 @@ export const MENU_ITEMS: MenuItem[] = [
 
   // Oven Specials (Pide & Lahmacun)
   {
+    id: 'mix-pide',
+    name: 'Mix Pide',
+    category: 'Oven Specials',
+    price: 16.0,
+    description:
+      'Hand-stretched boat-shaped Turkish flatbread baked crisp in our stone deck oven with spiced ground beef, sliced sucuk sausage, and melted kashkaval cheese.',
+    note: 'Stone Oven · Brushed with Butter',
+    image: '/src/assets/images/dish_turkish_pide_1796925131152.jpg',
+    options: [
+      { label: 'Classic Mix', priceDelta: 0 },
+      { label: 'With Organic Egg Yolk', priceDelta: 2.0 },
+      { label: 'Extra Kashkaval Cheese', priceDelta: 2.5 },
+    ],
+  },
+  {
     id: 'lahmacun',
     name: 'Lahmacun',
     category: 'Oven Specials',
@@ -252,19 +273,6 @@ export const MENU_ITEMS: MenuItem[] = [
   },
 
   // Kebabs & Gyros
-  {
-    id: 'homemade-gyro-doner',
-    name: 'Homemade Gyro (Doner) Large',
-    category: 'Kebabs & Gyros',
-    price: 19.9,
-    description:
-      'House-stacked seasoned beef and lamb carved fresh from the vertical spit, served with aromatic rice pilaf, charred tomato, and warm bread.',
-    note: 'Carved to Order',
-    options: [
-      { label: 'Large Platter', priceDelta: 0 },
-      { label: 'Gyro Doner Platter with Salad', priceDelta: 1.1 },
-    ],
-  },
   {
     id: 'adana-kebab',
     name: 'Adana Kebab',
@@ -474,3 +482,4 @@ export const MENU_ITEMS: MenuItem[] = [
 ];
 
 export const SIGNATURE_ITEMS = MENU_ITEMS.filter((item) => item.featured);
+export const SPOTLIGHT_ITEMS = MENU_ITEMS.filter((item) => item.spotlight);
