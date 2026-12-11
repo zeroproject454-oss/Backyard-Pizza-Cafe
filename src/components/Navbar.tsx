@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import { Menu as MenuIcon, X } from 'lucide-react';
+import { RESTAURANT_INFO, SLICE_ORDER_URL } from '../data/menu';
+import { RESTAURANT_INFO, SLICE_ORDER_URL } from '../data/menu';
+import { RESTAURANT_INFO, SLICE_ORDER_URL } from '../data/menu';
 
 
 
