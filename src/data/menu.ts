@@ -33,9 +33,6 @@ export interface CartItem {
   notes?: string;
 }
 
-export const SLICE_ORDER_URL =
-  'https://slicelife.com/restaurants/ny/brooklyn/11235/backyard-pizza-cafe/menu';
-
 export const RESTAURANT_INFO = {
   name: 'Backyard Pizza Cafe',
   addressLine1: '2113 Avenue Z',

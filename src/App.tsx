@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowRight,
-  ExternalLink,
   Plus,
   Search,
   ShieldCheck,
@@ -16,7 +15,6 @@ import {
   MENU_ITEMS,
   RESTAURANT_INFO,
   SIGNATURE_ITEMS,
-  SLICE_ORDER_URL,
   SPOTLIGHT_ITEMS,
   STORY_IMAGE,
   type CartItem,
@@ -142,6 +140,14 @@ export default function App() {
 
   const clearCart = () => setCart([]);
 
+  const handleOrderNow = () => {
+    if (cartCount > 0) {
+      setOrderOpen(true);
+    } else {
+      document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const heroFeaturedPie = MENU_ITEMS.find((i) => i.id === 'pepperoni-pizza') ?? MENU_ITEMS[0];
 
   return (
@@ -153,7 +159,7 @@ export default function App() {
       />
 
       {/* Top Navigation Bar */}
-      <Navbar />
+      <Navbar onOrderClick={handleOrderNow} />
 
       <main className="relative z-10">
         {/* SECTION 1 (BLACK #0D0D0D): 16:9 Editorial Split Hero */}
@@ -220,15 +226,14 @@ export default function App() {
                 {/* Quiet editorial footnote anchored to bottom of hero text column */}
                 <div className="mt-10 pt-6 border-t border-[#FFFCEC]/12 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#FFFCEC]/70">
                   <span>Open Daily · 10:30 AM – 11:00 PM</span>
-                  <a
-                    href={SLICE_ORDER_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={handleOrderNow}
                     className="inline-flex items-center gap-1.5 text-[#EBB454] hover:text-[#FFFCEC] font-medium transition-colors whitespace-nowrap"
                   >
                     <span>Order Online</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </a>
+                  </button>
                 </div>
               </div>
 
@@ -259,10 +264,9 @@ export default function App() {
                         Classic Pepperoni Pizza
                       </p>
                     </div>
-                    <a
-                      href={SLICE_ORDER_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      onClick={() => quickAdd(heroFeaturedPie)}
                       className="inline-flex items-center gap-2 bg-[#0D0D0D]/85 hover:bg-[#D99B38] text-[#FFFCEC] hover:text-[#0D0D0D] border border-[#FFFCEC]/40 hover:border-[#D99B38] px-4 py-2.5 text-[13px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 backdrop-blur-sm"
                     >
                       <Plus className="w-3.5 h-3.5" />
@@ -270,7 +274,7 @@ export default function App() {
                       <span className="font-mono tabular-nums text-[12px] opacity-85">
                         ${heroFeaturedPie.price.toFixed(2)}
                       </span>
-                    </a>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -449,15 +453,14 @@ export default function App() {
                     18-inch pizzas.
                   </p>
                 </div>
-                <a
-                  href={SLICE_ORDER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => setOrderOpen(true)}
                   className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#EBB454] hover:text-[#FFFCEC] transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Order on Slice</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                  <span>View Order List</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
 
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -764,15 +767,14 @@ export default function App() {
                 <div>
                   <p className="text-[12px] text-[#786D62] mb-3">Order Online</p>
                   <div className="flex flex-col items-start gap-3">
-                    <a
-                      href={SLICE_ORDER_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <button
+                      type="button"
+                      onClick={handleOrderNow}
                       className="inline-flex items-center gap-2 rounded-full bg-[#D99B38] hover:bg-[#EBB454] text-[#0D0D0D] font-semibold text-[12px] tracking-[0.1em] uppercase px-6 py-2.5 transition-colors whitespace-nowrap"
                     >
                       <span>Order Now</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
                     <a
                       href={RESTAURANT_INFO.phoneHref}
                       className="inline-flex items-center gap-2 text-[14px] font-medium text-[#0D0D0D] hover:text-[#9A600D] transition-colors font-mono tabular-nums"

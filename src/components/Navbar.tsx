@@ -1,10 +1,6 @@
 import { useState } from 'react';
 import { Menu as MenuIcon, X } from 'lucide-react';
-import { RESTAURANT_INFO, SLICE_ORDER_URL } from '../data/menu';
-import { RESTAURANT_INFO, SLICE_ORDER_URL } from '../data/menu';
-import { RESTAURANT_INFO, SLICE_ORDER_URL } from '../data/menu';
-
-
+import { RESTAURANT_INFO } from '../data/menu';
 
 const NAV_LINKS = [
   { label: 'Signatures', href: '#signatures' },
@@ -14,7 +10,11 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export function Navbar() {
+interface NavbarProps {
+  onOrderClick: () => void;
+}
+
+export function Navbar({ onOrderClick }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -28,7 +28,7 @@ export function Navbar() {
           {RESTAURANT_INFO.name}
         </a>
 
-        {/* Zone 2: 4 clean single-line text navigation links */}
+        {/* Zone 2: Clean single-line text navigation links */}
         <nav
           aria-label="Primary"
           className="hidden md:flex items-center gap-9 text-[14px] font-medium text-[#FFFCEC]/75"
@@ -44,16 +44,15 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Zone 3: Single primary action — pill-shaped ORDER NOW button opening Slice in new tab */}
+        {/* Zone 3: Single primary action — pill-shaped ORDER NOW button for on-site ordering */}
         <div className="flex items-center gap-3 shrink-0">
-          <a
-            href={SLICE_ORDER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            type="button"
+            onClick={onOrderClick}
             className="inline-flex items-center justify-center rounded-full bg-[#D99B38] hover:bg-[#EBB454] active:scale-[0.98] text-[#0D0D0D] font-semibold text-[12px] tracking-[0.11em] uppercase px-6 py-2.5 min-h-[40px] transition-all duration-150 whitespace-nowrap shrink-0 shadow-[0_0_24px_rgba(217,155,56,0.22)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFCEC]"
           >
             ORDER NOW
-          </a>
+          </button>
 
           <button
             type="button"

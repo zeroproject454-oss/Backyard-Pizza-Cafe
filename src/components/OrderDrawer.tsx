@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check, ExternalLink, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
-import { RESTAURANT_INFO, SLICE_ORDER_URL, type CartItem } from '../data/menu';
+import { Check, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react';
+import { RESTAURANT_INFO, type CartItem } from '../data/menu';
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 const WEB3FORMS_ACCESS_KEY =
@@ -225,13 +225,11 @@ export function OrderDrawer({
                 Explore our 100% Halal 18-inch pizzas, Iskender Kebab, and Homemade Gyro (Doner).
               </p>
               <a
-                href={SLICE_ORDER_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#menu"
+                onClick={handleCloseDrawer}
                 className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#D99B38] hover:bg-[#EBB454] text-[#0D0D0D] text-[13px] font-semibold px-6 py-2.5 transition-colors"
               >
-                <span>Order Online on Slice</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Browse Menu</span>
               </a>
             </div>
           ) : step === 'bag' ? (
@@ -407,27 +405,16 @@ export function OrderDrawer({
               </div>
 
               {step === 'bag' ? (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setErrorMessage('');
-                      setStep('checkout');
-                    }}
-                    className="w-full mt-2 rounded-full bg-[#D99B38] hover:bg-[#EBB454] text-[#0D0D0D] font-semibold text-[13px] tracking-[0.08em] uppercase py-3.5 transition-colors"
-                  >
-                    Proceed to Order
-                  </button>
-                  <a
-                    href={SLICE_ORDER_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-1.5 text-[12px] font-medium text-[#574E45] hover:text-[#0D0D0D] pt-1 transition-colors"
-                  >
-                    <span>Or order directly on Slice</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                </>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setErrorMessage('');
+                    setStep('checkout');
+                  }}
+                  className="w-full mt-2 rounded-full bg-[#D99B38] hover:bg-[#EBB454] text-[#0D0D0D] font-semibold text-[13px] tracking-[0.08em] uppercase py-3.5 transition-colors"
+                >
+                  Proceed to Order
+                </button>
               ) : (
                 <button
                   type="submit"
