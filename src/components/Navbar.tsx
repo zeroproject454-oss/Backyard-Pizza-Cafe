@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { label: 'Menu', href: '#menu' },
   { label: 'Our Backyard', href: '#backyard' },
   { label: 'Visit', href: '#visit' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export function Navbar() {

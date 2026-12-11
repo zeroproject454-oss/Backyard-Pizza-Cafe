@@ -23,6 +23,7 @@ import {
   type MenuCategory,
   type MenuItem,
 } from './data/menu';
+import { ContactSection } from './components/ContactSection';
 import { DishImage } from './components/DishImage';
 import { DishModal } from './components/DishModal';
 import { Navbar } from './components/Navbar';
@@ -721,7 +722,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 6 (CREAM #FFFCEC): Visit, Hours & Editorial Footer */}
+        {/* SECTION 6 (CREAM #FFFCEC): Contact Form (#contact) */}
+        <ContactSection />
+
+        {/* SECTION 7 (CREAM #FFFCEC): Visit, Hours & Editorial Footer */}
         <footer id="visit" className="bg-[#FFFCEC] text-[#0D0D0D]">
           <div className="max-w-[1360px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-[#0D0D0D]/12">
