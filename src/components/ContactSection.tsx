@@ -26,7 +26,7 @@ export function ContactSection() {
         },
         body: JSON.stringify({
           access_key: WEB3FORMS_ACCESS_KEY,
-          subject: 'Nova mensagem do site Backyard Pizza Cafe',
+          subject: 'Nova mensagem - Backyard Pizza Cafe',
           name: name.trim(),
           phone: phone.trim(),
           email: email.trim(),
