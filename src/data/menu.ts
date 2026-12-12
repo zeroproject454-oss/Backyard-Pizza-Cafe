@@ -51,8 +51,8 @@ export const RESTAURANT_INFO = {
 
 // 100% Real Backyard Pizza Cafe Business Photographs (2113 Avenue Z, Brooklyn)
 export const HERO_IMAGE = '/src/assets/real/slice_hero.jpg';
-export const BACKYARD_IMAGE = '/src/assets/real/real_7.jpg';
-export const STORY_IMAGE = '/src/assets/real/real_1.jpg';
+export const BACKYARD_IMAGE = '/src/assets/real/dining-room.jpg';
+export const STORY_IMAGE = '/src/assets/real/storefront.jpg';
 
 export const MENU_CATEGORIES: Array<'All' | MenuCategory> = [
   'All',
@@ -74,7 +74,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       'San Marzano tomato sauce, hand-pulled fresh mozzarella, fragrant sweet basil leaves, and finished with cold-pressed olive oil.',
     note: '18" Hand-Tossed',
-    image: '/src/assets/real/real_4.jpg',
+    image: '/src/assets/real/margherita.jpg',
     featured: true,
     options: [
       { label: '18" Large Pie', priceDelta: 0 },
@@ -104,7 +104,7 @@ export const MENU_ITEMS: MenuItem[] = [
     description:
       'Hand-tossed 18-inch New York pie layered with slow-simmered crushed tomato sauce, whole-milk mozzarella, and extra-virgin olive oil.',
     note: '18" Hand-Tossed',
-    image: '/src/assets/real/real_6.jpg',
+    image: '/src/assets/real/cheese-pizza.jpg',
     featured: true,
     options: [
       { label: '18" Large Pie', priceDelta: 0 },
