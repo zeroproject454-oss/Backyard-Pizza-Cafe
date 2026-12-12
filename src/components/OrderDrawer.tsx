@@ -8,6 +8,7 @@ const WEB3FORMS_ACCESS_KEY =
 
 interface OrderDrawerProps {
   open: boolean;
+  initialStep?: 'bag' | 'checkout';
   items: CartItem[];
   onClose: () => void;
   onUpdateQty: (key: string, delta: number) => void;
@@ -27,19 +28,27 @@ interface ConfirmedOrder {
 
 export function OrderDrawer({
   open,
+  initialStep = 'bag',
   items,
   onClose,
   onUpdateQty,
   onRemoveItem,
   onClearCart,
 }: OrderDrawerProps) {
-  const [step, setStep] = useState<'bag' | 'checkout' | 'confirmed'>('bag');
+  const [step, setStep] = useState<'bag' | 'checkout' | 'confirmed'>(initialStep);
   const [customerName, setCustomerName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [receipt, setReceipt] = useState<ConfirmedOrder | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      setStep((prev) => (prev === 'confirmed' ? 'confirmed' : initialStep));
+      setErrorMessage('');
+    }
+  }, [open, initialStep]);
 
   useEffect(() => {
     if (!open) return;

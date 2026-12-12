@@ -1,11 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowRight,
+  Minus,
   Plus,
   Search,
   ShieldCheck,
-  ShoppingBag,
   X,
 } from 'lucide-react';
 import {
@@ -24,44 +24,21 @@ import {
 import { ContactSection } from './components/ContactSection';
 import { DishImage } from './components/DishImage';
 import { DishModal } from './components/DishModal';
+import { GlassSidebar } from './components/GlassSidebar';
 import { Navbar } from './components/Navbar';
 import { OrderDrawer } from './components/OrderDrawer';
-
-const STORAGE_KEY = 'backyard-pizza-cafe-bag-v1';
+import { OrderPopup } from './components/OrderPopup';
 
 export default function App() {
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) return parsed;
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-    return [];
-  });
+  const [cart, setCart] = useState<CartItem[]>([]);
 
   const [activeCategory, setActiveCategory] = useState<'All' | MenuCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDish, setSelectedDish] = useState<MenuItem | null>(null);
   const [orderOpen, setOrderOpen] = useState(false);
-  const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-    } catch {
-      // Ignore storage write errors
-    }
-  }, [cart]);
-
-  useEffect(() => {
-    if (!toastMessage) return;
-    const timer = window.setTimeout(() => setToastMessage(null), 2800);
-    return () => window.clearTimeout(timer);
-  }, [toastMessage]);
+  const [drawerStep, setDrawerStep] = useState<'bag' | 'checkout'>('bag');
+  const [popupExpanded, setPopupExpanded] = useState(false);
+  const [popKey, setPopKey] = useState(0);
 
   const cartCount = useMemo(
     () => cart.reduce((sum, entry) => sum + entry.quantity, 0),
@@ -111,7 +88,8 @@ export default function App() {
         },
       ];
     });
-    setToastMessage(`Added ${payload.item.name} to your list`);
+    setPopupExpanded(true);
+    setPopKey((k) => k + 1);
   };
 
   const quickAdd = (item: MenuItem) => {
@@ -125,27 +103,106 @@ export default function App() {
   };
 
   const updateQty = (key: string, delta: number) => {
-    setCart((prev) =>
-      prev
+    setCart((prev) => {
+      const next = prev
         .map((entry) =>
           entry.key === key ? { ...entry, quantity: entry.quantity + delta } : entry
         )
-        .filter((entry) => entry.quantity > 0)
-    );
+        .filter((entry) => entry.quantity > 0);
+      if (next.length === 0) setPopupExpanded(false);
+      return next;
+    });
   };
 
   const removeItem = (key: string) => {
-    setCart((prev) => prev.filter((entry) => entry.key !== key));
+    setCart((prev) => {
+      const next = prev.filter((entry) => entry.key !== key);
+      if (next.length === 0) setPopupExpanded(false);
+      return next;
+    });
   };
 
-  const clearCart = () => setCart([]);
+  const clearCart = () => {
+    setCart([]);
+    setPopupExpanded(false);
+  };
 
   const handleOrderNow = () => {
     if (cartCount > 0) {
+      setDrawerStep('checkout');
       setOrderOpen(true);
     } else {
       document.getElementById('menu')?.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const openDrawerToStep = (step: 'bag' | 'checkout') => {
+    setDrawerStep(step);
+    setOrderOpen(true);
+  };
+
+  const renderMenuAction = (item: MenuItem, compact = false) => {
+    const defaultOptLabel = item.options?.[0]?.label || 'default';
+    const quickKey = `${item.id}::${defaultOptLabel}::`;
+    const matchingEntries = cart.filter((entry) => entry.item.id === item.id);
+    const itemQty = matchingEntries.reduce((sum, entry) => sum + entry.quantity, 0);
+    const targetEntry =
+      matchingEntries.find((entry) => entry.key === quickKey) ?? matchingEntries[0];
+
+    if (itemQty > 0 && targetEntry) {
+      return (
+        <div
+          className={`inline-flex items-center rounded-full border border-[#E2A43B] bg-[#E2A43B] text-[#0E0D0B] group-hover:bg-[#0E0D0B] group-hover:text-[#E2A43B] group-hover:border-[#0E0D0B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 ${
+            compact ? 'p-1 min-h-[38px]' : 'p-1 min-h-[40px]'
+          }`}
+        >
+          <button
+            type="button"
+            onClick={() => updateQty(targetEntry.key, -1)}
+            aria-label={`Decrease ${item.name} quantity`}
+            className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-[#0E0D0B]/10 group-hover:hover:bg-[#E2A43B]/15 transition-colors"
+          >
+            <Minus className="w-3.5 h-3.5" />
+          </button>
+          <span
+            aria-live="polite"
+            className="min-w-[26px] text-center font-mono text-[13px] font-semibold tabular-nums"
+          >
+            {itemQty}
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              if (targetEntry.key === quickKey) {
+                quickAdd(item);
+              } else {
+                updateQty(targetEntry.key, 1);
+                setPopupExpanded(true);
+                setPopKey((k) => k + 1);
+              }
+            }}
+            aria-label={`Increase ${item.name} quantity`}
+            className="w-7 h-7 rounded-full flex items-center justify-center hover:bg-[#0E0D0B]/10 group-hover:hover:bg-[#E2A43B]/15 transition-colors"
+          >
+            <Plus className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <button
+        type="button"
+        onClick={() => quickAdd(item)}
+        aria-label={`Add ${item.name} to order`}
+        className={`inline-flex items-center gap-1.5 rounded-full font-semibold tracking-[0.04em] text-[#FFFCEC] bg-transparent border border-[#FFFCEC]/28 group-hover:bg-[#0E0D0B] group-hover:text-[#E2A43B] group-hover:border-[#0E0D0B] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 whitespace-nowrap shrink-0 ${
+          compact ? 'text-[12px] px-4 py-2 min-h-[38px]' : 'text-[13px] px-5 py-2.5 min-h-[40px]'
+        }`}
+      >
+        <Plus className="w-3.5 h-3.5" />
+        <span>Add</span>
+      </button>
+    );
   };
 
   const heroFeaturedPie = MENU_ITEMS.find((i) => i.id === 'pepperoni-pizza') ?? MENU_ITEMS[0];
@@ -159,11 +216,17 @@ export default function App() {
       />
 
       {/* Top Navigation Bar */}
-      <Navbar onOrderClick={handleOrderNow} />
+      <Navbar />
+
+      {/* Fixed Left Glassmorphism Vertical Sidebar */}
+      <GlassSidebar />
 
       <main className="relative z-10">
         {/* SECTION 1 (BLACK #0D0D0D): 16:9 Editorial Split Hero */}
-        <section className="relative bg-[#0D0D0D] text-[#FFFCEC] border-b border-[#FFFCEC]/12">
+        <section
+          data-surface="dark"
+          className="relative bg-[#0D0D0D] text-[#FFFCEC] border-b border-[#FFFCEC]/12 md:pl-[176px] lg:pl-[192px]"
+        >
           {/* Subtle warm gold ambient light behind hero */}
           <div
             aria-hidden="true"
@@ -313,7 +376,8 @@ export default function App() {
         {/* SECTION 2 (CREAM #FFFCEC): Signature Dishes Trio — Pizza & Turkish Classics */}
         <section
           id="signatures"
-          className="py-20 lg:py-24 bg-[#FFFCEC] text-[#0D0D0D] border-b border-[#0D0D0D]/12"
+          data-surface="cream"
+          className="py-20 lg:py-24 bg-[#FFFCEC] text-[#0D0D0D] border-b border-[#0D0D0D]/12 scroll-mt-[72px] md:pl-[176px] lg:pl-[192px]"
         >
           <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -398,26 +462,28 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 3 (BLACK #0D0D0D): Complete Editorial Menu Ledger */}
+        {/* SECTION 3 (BLACK #0D0D0D): Editorial NY Bistro Typography Menu */}
         <section
           id="menu"
-          className="py-20 lg:py-24 bg-[#0D0D0D] text-[#FFFCEC] border-b border-[#FFFCEC]/12"
+          data-surface="dark"
+          className="py-20 lg:py-24 bg-[#0D0D0D] text-[#FFFCEC] border-b border-[#FFFCEC]/12 scroll-mt-[72px] md:px-[176px] lg:px-[192px]"
         >
-          <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
+          <div className="max-w-[1080px] mx-auto px-6 sm:px-8 lg:px-10">
+            {/* Editorial Section Header + Pill Search */}
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div>
-                <p className="text-[13px] font-medium text-[#EBB454]">
+                <p className="text-[13px] font-semibold tracking-[0.04em] text-[#E2A43B]">
                   02. Complete 100% Halal Menu
                 </p>
-                <h2 className="mt-2 font-serif text-[34px] sm:text-[42px] font-semibold leading-[1.08] tracking-[-0.02em] text-[#FFFCEC]">
+                <h2 className="mt-2 font-serif text-[36px] sm:text-[46px] font-semibold leading-[1.06] tracking-[-0.025em] text-[#FFFCEC]">
                   Pizzas, Turkish Kebabs &amp; Oven Specials
                 </h2>
               </div>
 
-              {/* Clean Search Input */}
-              <div className="relative w-full lg:w-[320px]">
+              {/* Pill-Shaped Search Input */}
+              <div className="relative w-full lg:w-[340px]">
                 <Search
-                  className="w-4 h-4 text-[#FFFCEC]/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  className="w-4 h-4 text-[#FFFCEC]/55 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
                   aria-hidden="true"
                 />
                 <input
@@ -426,14 +492,14 @@ export default function App() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search pizza, iskender, gyro, pide..."
                   aria-label="Search menu items"
-                  className="w-full bg-[#141312] border border-[#FFFCEC]/25 pl-10 pr-9 py-2.5 text-[14px] text-[#FFFCEC] placeholder:text-[#FFFCEC]/45 focus:outline-none focus:border-[#D99B38] transition-colors"
+                  className="w-full rounded-full bg-[#141312] border border-[#FFFCEC]/20 pl-11 pr-10 py-3 text-[14px] text-[#FFFCEC] placeholder:text-[#FFFCEC]/45 focus:outline-none focus:border-[#E2A43B] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#FFFCEC]/70 hover:text-[#FFFCEC]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full flex items-center justify-center text-[#FFFCEC]/70 hover:text-[#0E0D0B] hover:bg-[#E2A43B] transition-colors duration-200"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -441,70 +507,85 @@ export default function App() {
               </div>
             </div>
 
-            {/* Featured Turkish & Pizza Spotlight Strip inside Menu */}
-            <div className="mt-9 p-6 lg:p-7 bg-[#141312] border border-[#D99B38]/35">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 border-b border-[#FFFCEC]/10">
+            {/* Editorial Chef's Picks (Centered 2x2 Grid, 16px Rounded Cards, Untruncated Text & Golden Sweep) */}
+            <div className="mt-12">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-5 border-b border-[#FFFCEC]/15">
                 <div>
-                  <p className="text-[12px] font-semibold tracking-[0.06em] uppercase text-[#EBB454]">
-                    House Spotlight · Turkish Kitchen &amp; Stone-Deck Pies
+                  <p className="text-[12px] font-semibold tracking-[0.14em] uppercase text-[#E2A43B]">
+                    Chef&apos;s Picks · Turkish Kitchen &amp; Stone-Deck Pies
                   </p>
-                  <p className="mt-1 text-[14px] text-[#FFFCEC]/75">
+                  <p className="mt-1.5 text-[14px] text-[#FFFCEC]/70">
                     Carved-to-order Iskender Kebab and Homemade Gyro (Doner) alongside our signature
                     18-inch pizzas.
                   </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setOrderOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#EBB454] hover:text-[#FFFCEC] transition-colors whitespace-nowrap shrink-0"
+                  onClick={() => openDrawerToStep('bag')}
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#E2A43B] hover:text-[#FFFCEC] transition-colors duration-200 whitespace-nowrap shrink-0"
                 >
                   <span>View Order List</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
 
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {SPOTLIGHT_ITEMS.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex flex-col justify-between p-4 bg-[#0D0D0D] border border-[#FFFCEC]/12 hover:border-[#D99B38]/60 transition-colors"
-                  >
-                    <div>
-                      <p className="text-[11px] font-medium text-[#EBB454]">{item.category}</p>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedDish(item)}
-                        className="mt-1 text-left font-serif text-[19px] font-semibold text-[#FFFCEC] hover:text-[#EBB454] transition-colors leading-snug"
-                      >
-                        {item.name}
-                      </button>
-                      <p className="mt-2 text-[13px] leading-relaxed text-[#FFFCEC]/70 line-clamp-2">
-                        {item.description}
-                      </p>
-                    </div>
-                    <div className="mt-4 pt-3 border-t border-[#FFFCEC]/10 flex items-center justify-between gap-3">
-                      <span className="font-mono text-[14px] font-medium tabular-nums text-[#EBB454]">
-                        ${item.price.toFixed(2)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => quickAdd(item)}
-                        className="inline-flex items-center gap-1 text-[12px] font-medium text-[#FFFCEC] hover:text-[#0D0D0D] hover:bg-[#D99B38] border border-[#FFFCEC]/25 hover:border-[#D99B38] px-3 py-1.5 transition-colors whitespace-nowrap"
-                      >
-                        <Plus className="w-3 h-3" />
-                        <span>Add</span>
-                      </button>
-                    </div>
-                  </div>
-                ))}
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+                {SPOTLIGHT_ITEMS.map((item, idx) => {
+                  const pickNumber = String(idx + 1).padStart(2, '0');
+                  return (
+                    <article
+                      key={item.id}
+                      className="group relative overflow-hidden rounded-2xl bg-[#141312]/70 border border-[#FFFCEC]/12 hover:border-[#E2A43B] p-6 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    >
+                      {/* Golden Sweep Fill (16px rounded corners) */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-2xl bg-[#E2A43B] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      />
+
+                      <div className="relative z-10 flex items-start gap-5">
+                        <span
+                          aria-hidden="true"
+                          className="font-serif text-[42px] sm:text-[48px] font-bold leading-none tracking-[-0.03em] tabular-nums text-[#E2A43B]/35 group-hover:text-[#0E0D0B]/25 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] shrink-0 select-none pt-0.5"
+                        >
+                          {pickNumber}
+                        </span>
+
+                        <button
+                          type="button"
+                          onClick={() => setSelectedDish(item)}
+                          className="text-left flex-1 min-w-0 focus-visible:outline-2 focus-visible:outline-[#E2A43B]"
+                        >
+                          <p className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#E2A43B] group-hover:text-[#0E0D0B]/75 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                            {item.category}
+                            {item.note ? ` · ${item.note}` : ''}
+                          </p>
+                          <h3 className="mt-1.5 font-serif text-[23px] sm:text-[25px] font-bold leading-[1.15] text-[#FFFCEC] group-hover:text-[#0E0D0B] group-hover:translate-x-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                            {item.name}
+                          </h3>
+                          <p className="mt-3 text-[14px] leading-[1.68] text-[#FFFCEC]/75 group-hover:text-[#0E0D0B]/85 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                            {item.description}
+                          </p>
+                        </button>
+                      </div>
+
+                      <div className="relative z-10 pt-4 border-t border-[#FFFCEC]/12 group-hover:border-[#0E0D0B]/15 flex items-center justify-between gap-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                        <span className="font-mono text-[20px] font-medium tabular-nums text-[#E2A43B] group-hover:text-[#0E0D0B] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                          ${item.price.toFixed(2)}
+                        </span>
+                        {renderMenuAction(item, true)}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Interactive Category Filter Bar */}
+            {/* Pill-Shaped Interactive Category Filter Tabs */}
             <div
               role="tablist"
               aria-label="Menu categories"
-              className="mt-9 pb-6 border-b border-[#FFFCEC]/15 flex items-center gap-2 overflow-x-auto"
+              className="mt-12 pb-6 border-b border-[#FFFCEC]/12 flex items-center gap-2.5 overflow-x-auto"
             >
               {MENU_CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
@@ -515,10 +596,10 @@ export default function App() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(category)}
-                    className={`px-4 py-2 text-[13px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 min-h-[40px] border ${
+                    className={`rounded-full px-5 py-2.5 text-[13px] tracking-[0.02em] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] whitespace-nowrap shrink-0 min-h-[40px] border ${
                       isActive
-                        ? 'bg-[#D99B38] text-[#0D0D0D] border-[#D99B38] font-semibold'
-                        : 'bg-[#0D0D0D] text-[#FFFCEC]/80 border-[#FFFCEC]/20 hover:text-[#FFFCEC] hover:border-[#FFFCEC]'
+                        ? 'bg-[#E2A43B] text-[#0E0D0B] border-[#E2A43B] font-semibold shadow-[0_0_20px_rgba(226,164,59,0.22)]'
+                        : 'bg-[#141312] text-[#FFFCEC]/80 border-[#FFFCEC]/18 font-medium hover:text-[#FFFCEC] hover:border-[#E2A43B]/65'
                     }`}
                   >
                     {category}
@@ -527,7 +608,7 @@ export default function App() {
               })}
             </div>
 
-            {/* Menu Ledger Grid */}
+            {/* Full-Width Editorial Bistro Menu Rows (Aligned on Central Axis, 16px Rounded Hover Bar) */}
             {filteredMenu.length === 0 ? (
               <div className="py-16 text-center">
                 <p className="font-serif text-2xl text-[#FFFCEC]">
@@ -542,54 +623,49 @@ export default function App() {
                     setSearchQuery('');
                     setActiveCategory('All');
                   }}
-                  className="mt-6 text-[13px] font-medium text-[#EBB454] hover:underline"
+                  className="mt-6 rounded-full border border-[#E2A43B] text-[#E2A43B] hover:bg-[#E2A43B] hover:text-[#0E0D0B] px-5 py-2 text-[13px] font-semibold transition-colors duration-300"
                 >
                   Reset menu filters
                 </button>
               </div>
             ) : (
-              <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-x-14">
+              <div className="flex flex-col">
                 {filteredMenu.map((item) => (
-                  <div
-                    key={item.id}
-                    className="group py-6 border-b border-[#FFFCEC]/12 flex items-start justify-between gap-5"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setSelectedDish(item)}
-                      className="text-left flex-1 min-w-0 focus-visible:outline-2 focus-visible:outline-[#D99B38]"
-                    >
-                      <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                        <h3 className="font-serif text-[20px] font-medium text-[#FFFCEC] group-hover:text-[#EBB454] transition-colors">
-                          {item.name}
-                        </h3>
-                        <span
-                          className={`text-[12px] ${
-                            item.spotlight ? 'text-[#EBB454]' : 'text-[#FFFCEC]/55'
-                          }`}
-                        >
-                          {item.category}
-                          {item.note ? ` · ${item.note}` : ''}
-                        </span>
-                      </div>
-                      <p className="mt-2 text-[14px] leading-relaxed text-[#FFFCEC]/75 max-w-[54ch]">
-                        {item.description}
-                      </p>
-                    </button>
+                  <div key={item.id} className="border-b border-[#FFFCEC]/12 py-1.5">
+                    <div className="group relative overflow-hidden rounded-2xl">
+                      {/* Golden Sweep Highlight Bar (16px rounded corners) */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-2xl bg-[#E2A43B] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      />
 
-                    <div className="flex flex-col items-end gap-2.5 shrink-0 pt-0.5">
-                      <span className="font-mono text-[15px] font-medium tabular-nums text-[#EBB454]">
-                        ${item.price.toFixed(2)}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => quickAdd(item)}
-                        aria-label={`Add ${item.name} to order`}
-                        className="inline-flex items-center gap-1 text-[12px] font-medium text-[#FFFCEC] hover:text-[#0D0D0D] bg-[#0D0D0D] hover:bg-[#D99B38] border border-[#FFFCEC]/30 hover:border-[#D99B38] px-3.5 py-2 min-h-[36px] transition-colors duration-150 whitespace-nowrap"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Add</span>
-                      </button>
+                      <div className="relative z-10 py-6 sm:py-7 px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 sm:gap-10">
+                        {/* Left: Category Tag, Large Bold Editorial Serif Title & Full Ingredient Description */}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedDish(item)}
+                          className="text-left flex-1 min-w-0 focus-visible:outline-2 focus-visible:outline-[#E2A43B]"
+                        >
+                          <p className="text-[11px] font-semibold tracking-[0.15em] uppercase text-[#E2A43B] group-hover:text-[#0E0D0B]/75 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                            {item.category}
+                            {item.note ? ` · ${item.note}` : ''}
+                          </p>
+                          <h3 className="mt-1.5 font-serif text-[25px] sm:text-[30px] lg:text-[32px] font-bold leading-[1.15] tracking-[-0.015em] text-[#FFFCEC] group-hover:text-[#0E0D0B] group-hover:translate-x-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                            {item.name}
+                          </h3>
+                          <p className="mt-2.5 text-[14px] sm:text-[15px] leading-[1.65] text-[#FFFCEC]/72 group-hover:text-[#0E0D0B]/85 max-w-[66ch] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                            {item.description}
+                          </p>
+                        </button>
+
+                        {/* Right: Large Tabular Price + Morphing Pill (+ Add / - qty +) */}
+                        <div className="flex items-center justify-between sm:justify-end gap-5 sm:gap-7 shrink-0">
+                          <span className="font-mono text-[22px] sm:text-[24px] font-medium tabular-nums text-[#E2A43B] group-hover:text-[#0E0D0B] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
+                            ${item.price.toFixed(2)}
+                          </span>
+                          {renderMenuAction(item)}
+                        </div>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -601,7 +677,8 @@ export default function App() {
         {/* SECTION 4 (CREAM #FFFCEC): NEW "Our Backyard" Family Space Section */}
         <section
           id="backyard"
-          className="py-20 lg:py-24 bg-[#FFFCEC] text-[#0D0D0D] border-b border-[#0D0D0D]/12"
+          data-surface="cream"
+          className="py-20 lg:py-24 bg-[#FFFCEC] text-[#0D0D0D] border-b border-[#0D0D0D]/12 scroll-mt-[72px] md:pl-[176px] lg:pl-[192px]"
         >
           <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
@@ -668,7 +745,8 @@ export default function App() {
         {/* SECTION 5 (BLACK #0D0D0D): Our Craft & Brooklyn Heritage */}
         <section
           id="craft"
-          className="py-20 lg:py-24 bg-[#0D0D0D] text-[#FFFCEC] border-b border-[#FFFCEC]/12"
+          data-surface="dark"
+          className="py-20 lg:py-24 bg-[#0D0D0D] text-[#FFFCEC] border-b border-[#FFFCEC]/12 scroll-mt-[72px] md:pl-[176px] lg:pl-[192px]"
         >
           <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
@@ -729,7 +807,11 @@ export default function App() {
         <ContactSection />
 
         {/* SECTION 7 (CREAM #FFFCEC): Visit, Hours & Editorial Footer */}
-        <footer id="visit" className="bg-[#FFFCEC] text-[#0D0D0D]">
+        <footer
+          id="visit"
+          data-surface="cream"
+          className="bg-[#FFFCEC] text-[#0D0D0D] scroll-mt-[72px] md:pl-[176px] lg:pl-[192px]"
+        >
           <div className="max-w-[1360px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-[#0D0D0D]/12">
               <div className="md:col-span-5">
@@ -799,38 +881,18 @@ export default function App() {
         </footer>
       </main>
 
-      {/* Non-blocking Quick-Add Toast OR Floating Order List Button */}
-      {toastMessage ? (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 right-6 z-40 flex items-center gap-4 bg-[#0D0D0D] border border-[#D99B38]/60 px-5 py-3.5 shadow-2xl"
-        >
-          <span className="text-[13px] text-[#FFFCEC]">{toastMessage}</span>
-          <button
-            type="button"
-            onClick={() => {
-              setToastMessage(null);
-              setOrderOpen(true);
-            }}
-            className="text-[12px] font-semibold text-[#EBB454] hover:text-[#FFFCEC] uppercase tracking-[0.06em] whitespace-nowrap"
-          >
-            View List ({cartCount})
-          </button>
-        </div>
-      ) : (
-        cartCount > 0 && (
-          <button
-            type="button"
-            onClick={() => setOrderOpen(true)}
-            className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 rounded-full bg-[#0D0D0D] hover:bg-[#1A1816] text-[#FFFCEC] border border-[#D99B38]/70 px-5 py-3 text-[13px] font-medium shadow-2xl transition-colors"
-          >
-            <ShoppingBag className="w-4 h-4 text-[#EBB454]" />
-            <span>Order List</span>
-            <span className="font-mono tabular-nums text-[#EBB454]">{cartCount}</span>
-          </button>
-        )
-      )}
+      {/* Dynamic Bottom-Right ORDER NOW Pop-up (hidden by default until a product is selected) */}
+      <OrderPopup
+        items={cart}
+        popKey={popKey}
+        expanded={popupExpanded}
+        drawerOpen={orderOpen}
+        onExpand={() => setPopupExpanded(true)}
+        onMinimize={() => setPopupExpanded(false)}
+        onUpdateQty={updateQty}
+        onEditOrder={() => openDrawerToStep('bag')}
+        onCompleteOrder={() => openDrawerToStep('checkout')}
+      />
 
       {/* Dish Customization Modal */}
       <DishModal
@@ -842,6 +904,7 @@ export default function App() {
       {/* Slide-Over Order List Drawer */}
       <OrderDrawer
         open={orderOpen}
+        initialStep={drawerStep}
         items={cart}
         onClose={() => setOrderOpen(false)}
         onUpdateQty={updateQty}

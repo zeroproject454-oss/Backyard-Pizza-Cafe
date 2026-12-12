@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#0D0D0D" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" stroke="#D99B38" stroke-opacity="0.45" stroke-width="1.5" />
+  <!-- Brick / Wood-Fired Oven Arch -->
+  <path
+    d="M12 48V31C12 19.954 20.954 11 32 11C43.046 11 52 19.954 52 31V48H12Z"
+    stroke="#D99B38"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <!-- Inner Oven Chamber -->
+  <path
+    d="M19 48V32C19 24.82 24.82 19 32 19C39.18 19 45 24.82 45 32V48H19Z"
+    fill="#1B1510"
+    stroke="#EBB454"
+    stroke-opacity="0.35"
+    stroke-width="1.5"
+  />
+  <!-- Wood-Fired Flame -->
+  <path
+    d="M32 23C32 23 38.5 28.8 38.5 34.5C38.5 38.09 35.59 41 32 41C28.41 41 25.5 38.09 25.5 34.5C25.5 31.8 27.1 29.3 28.4 27.8C28.6 30 30.1 31.2 30.1 31.2C29.7 28 32 23 32 23Z"
+    fill="#D99B38"
+  />
+  <path
+    d="M32 30.5C32 30.5 35 33.4 35 36C35 37.657 33.657 39 32 39C30.343 39 29 37.657 29 36C29 33.9 32 30.5 32 30.5Z"
+    fill="#FFFCEC"
+  />
+  <!-- Hearth Base -->
+  <rect x="9" y="47" width="46" height="4.5" rx="2.25" fill="#D99B38" />
+</svg>

@@ -53,7 +53,8 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="py-20 lg:py-24 bg-[#FFFCEC] text-[#0D0D0D] border-b border-[#0D0D0D]/12 scroll-mt-[72px]"
+      data-surface="cream"
+      className="py-20 lg:py-24 bg-[#FFFCEC] text-[#0D0D0D] border-b border-[#0D0D0D]/12 scroll-mt-[72px] md:pl-[176px] lg:pl-[192px]"
     >
       <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
