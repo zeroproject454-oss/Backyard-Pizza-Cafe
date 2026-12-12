@@ -1,16 +1,13 @@
 import { useMemo, useState } from 'react';
 import {
-  ArrowDownRight,
   ArrowRight,
   Minus,
   Plus,
   Search,
-  ShieldCheck,
   X,
 } from 'lucide-react';
 import {
   BACKYARD_IMAGE,
-  HERO_IMAGE,
   MENU_CATEGORIES,
   MENU_ITEMS,
   RESTAURANT_INFO,
@@ -205,8 +202,6 @@ export default function App() {
     );
   };
 
-  const heroFeaturedPie = MENU_ITEMS.find((i) => i.id === 'pepperoni-pizza') ?? MENU_ITEMS[0];
-
   return (
     <div id="top" className="relative min-h-screen bg-[#0D0D0D] text-[#FFFCEC]">
       {/* Subtle analog editorial grain layer */}
@@ -222,155 +217,17 @@ export default function App() {
       <GlassSidebar />
 
       <main className="relative z-10">
-        {/* SECTION 1 (BLACK #0D0D0D): 16:9 Editorial Split Hero */}
+        {/* SECTION 1 (#121010): Full-Width Signature Pies Showcase */}
         <section
+          id="signature-pies"
           data-surface="dark"
-          className="relative bg-[#0D0D0D] text-[#FFFCEC] border-b border-[#FFFCEC]/12 md:pl-[176px] lg:pl-[192px]"
+          className="w-full bg-[#121010] border-b border-[#FFFCEC]/12 md:pl-[176px] lg:pl-[192px]"
         >
-          {/* Subtle warm gold ambient light behind hero */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-0 right-0 w-[55%] h-[520px] opacity-25"
-            style={{
-              background:
-                'radial-gradient(ellipse at 65% 30%, rgba(217,155,56,0.22), transparent 68%)',
-            }}
+          <iframe
+            src="/signature-pies.html"
+            title="Signature Pies"
+            className="block w-full h-screen border-0 bg-[#121010]"
           />
-
-          <div className="max-w-[1360px] mx-auto px-6 lg:px-10 pt-10 pb-12 lg:pt-14 lg:pb-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-              {/* Left Editorial Copy Column */}
-              <div className="lg:col-span-5 flex flex-col justify-between py-2">
-                <div>
-                  {/* Prominent 100% Halal Seal + Address Kicker near Title */}
-                  <div className="flex flex-wrap items-center gap-3.5">
-                    <span className="inline-flex items-center gap-2 border border-[#D99B38] bg-[#D99B38]/15 px-3.5 py-1.5 text-[12px] font-bold tracking-[0.12em] uppercase text-[#EBB454] whitespace-nowrap shrink-0">
-                      <ShieldCheck className="w-4 h-4 text-[#EBB454]" strokeWidth={2.2} />
-                      <span>100% Halal</span>
-                    </span>
-                    <p className="text-[13px] text-[#FFFCEC]/75 tracking-[0.03em] font-medium">
-                      {RESTAURANT_INFO.addressLine1} · {RESTAURANT_INFO.neighborhood}
-                    </p>
-                  </div>
-
-                  <h1 className="mt-5 font-serif text-[46px] sm:text-[58px] lg:text-[68px] font-semibold leading-[1.02] tracking-[-0.025em] text-[#FFFCEC]">
-                    Stone-Fired Pies{' '}
-                    <span className="block">
-                      &amp; Turkish{' '}
-                      <em className="font-serif italic font-medium text-[#EBB454]">
-                        Oven Craft.
-                      </em>
-                    </span>
-                  </h1>
-
-                  <p className="mt-6 text-[16px] leading-[1.68] text-[#FFFCEC]/75 max-w-[44ch]">
-                    Hand-tossed 18-inch New York pizzas, Iskender Kebab, and homemade doner carved
-                    fresh to order — served daily in our cozy family backyard on Avenue Z.
-                  </p>
-
-                  <div className="mt-9 flex flex-wrap items-center gap-5">
-                    <a
-                      href="#menu"
-                      className="inline-flex items-center gap-2.5 rounded-full bg-[#FFFCEC] hover:bg-[#EBB454] text-[#0D0D0D] font-semibold text-[13px] tracking-[0.05em] px-7 py-3.5 min-h-[46px] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D99B38]"
-                    >
-                      <span>Explore the Menu</span>
-                      <ArrowDownRight className="w-4 h-4" strokeWidth={2} />
-                    </a>
-
-                    <a
-                      href={RESTAURANT_INFO.phoneHref}
-                      className="inline-flex items-center gap-2 text-[14px] font-medium text-[#FFFCEC] hover:text-[#EBB454] py-2.5 transition-colors whitespace-nowrap shrink-0 font-mono tabular-nums"
-                    >
-                      <span>{RESTAURANT_INFO.phone}</span>
-                    </a>
-                  </div>
-                </div>
-
-                {/* Quiet editorial footnote anchored to bottom of hero text column */}
-                <div className="mt-10 pt-6 border-t border-[#FFFCEC]/12 flex flex-wrap items-center justify-between gap-4 text-[13px] text-[#FFFCEC]/70">
-                  <span>Open Daily · 10:30 AM – 11:00 PM</span>
-                  <button
-                    type="button"
-                    onClick={handleOrderNow}
-                    className="inline-flex items-center gap-1.5 text-[#EBB454] hover:text-[#FFFCEC] font-medium transition-colors whitespace-nowrap"
-                  >
-                    <span>Order Online</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-
-              {/* Right Studio-Lit 16:9 Hero Photograph */}
-              <div className="lg:col-span-7 flex">
-                <div className="group relative w-full min-h-[340px] sm:min-h-[420px] lg:min-h-[500px] border border-[#FFFCEC]/15 bg-[#141312] overflow-hidden">
-                  <img
-                    src={HERO_IMAGE}
-                    alt="Backyard Pizza Cafe 18-inch pepperoni pizza with melted mozzarella and golden crust"
-                    referrerPolicy="no-referrer"
-                    loading="eager"
-                    decoding="sync"
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  />
-
-                  {/* Measured contrast scrim for bottom caption */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#0D0D0D]/90 via-[#0D0D0D]/40 to-transparent"
-                  />
-
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex flex-wrap items-end justify-between gap-4">
-                    <div>
-                      <p className="text-[12px] text-[#EBB454] tracking-[0.04em]">
-                        Fresh From the Stone Deck · 18-Inch Pie
-                      </p>
-                      <p className="mt-0.5 font-serif text-[20px] sm:text-[22px] text-[#FFFCEC]">
-                        Classic Pepperoni Pizza
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => quickAdd(heroFeaturedPie)}
-                      className="inline-flex items-center gap-2 bg-[#0D0D0D]/85 hover:bg-[#D99B38] text-[#FFFCEC] hover:text-[#0D0D0D] border border-[#FFFCEC]/40 hover:border-[#D99B38] px-4 py-2.5 text-[13px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 backdrop-blur-sm"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                      <span>Add Pie</span>
-                      <span className="font-mono tabular-nums text-[12px] opacity-85">
-                        ${heroFeaturedPie.price.toFixed(2)}
-                      </span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Full-Width 4-Column Architectural Strip Below Hero Split */}
-            <div className="mt-10 lg:mt-12 pt-7 border-t border-[#FFFCEC]/12 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
-              <div>
-                <p className="text-[12px] text-[#FFFCEC]/50">Location</p>
-                <p className="mt-1 text-[14px] font-medium text-[#FFFCEC]">
-                  2113 Avenue Z, Brooklyn NY
-                </p>
-              </div>
-              <div>
-                <p className="text-[12px] text-[#FFFCEC]/50">Kitchen Hours</p>
-                <p className="mt-1 text-[14px] font-medium text-[#FFFCEC] tabular-nums">
-                  Mon – Sun, 10:30 AM – 11:00 PM
-                </p>
-              </div>
-              <div>
-                <p className="text-[12px] text-[#FFFCEC]/50">Certified Kitchen</p>
-                <p className="mt-1 text-[14px] font-medium text-[#EBB454]">
-                  100% Halal · Pizza &amp; Turkish Grill
-                </p>
-              </div>
-              <div>
-                <p className="text-[12px] text-[#FFFCEC]/50">Family Backyard</p>
-                <p className="mt-1 text-[14px] font-medium text-[#FFFCEC]">
-                  Bounce House &amp; Kids&apos; Ball Pit
-                </p>
-              </div>
-            </div>
-          </div>
         </section>
 
         {/* SECTION 2 (CREAM #FFFCEC): Signature Dishes Trio — Pizza & Turkish Classics */}
