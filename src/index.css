@@ -56,16 +56,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFFCEC;
+  background: #121010;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D6CEBC;
+  background: #3a302c;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #B8AE99;
+  background: #52443e;
 }
 
 @keyframes order-bubble-pop {

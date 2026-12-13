@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Menu as MenuIcon, X } from 'lucide-react';
 
 export const NAV_LINKS = [
-  { label: 'Signatures', href: '#signatures', id: 'signatures' },
+  { label: 'About', href: '#about', id: 'about' },
+  { label: 'Signatures', href: '#signature-pies', id: 'signature-pies' },
   { label: 'Menu', href: '#menu', id: 'menu' },
   { label: 'Our Backyard', href: '#backyard', id: 'backyard' },
   { label: 'Visit', href: '#visit', id: 'visit' },
@@ -17,7 +18,7 @@ export function GlassSidebar() {
   const [linkTones, setLinkTones] = useState<SurfaceTone[]>(() =>
     NAV_LINKS.map(() => 'dark')
   );
-  const [activeId, setActiveId] = useState<string>('signatures');
+  const [activeId, setActiveId] = useState<string>('about');
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {

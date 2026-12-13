@@ -150,16 +150,16 @@ export function OrderDrawer({
       onClick={handleCloseDrawer}
     >
       <aside
-        className="w-full max-w-[460px] h-full bg-[#FFFCEC] text-[#0D0D0D] border-l border-[#0D0D0D]/12 flex flex-col shadow-2xl"
+        className="w-full max-w-[460px] h-full bg-[#1a1413] text-[#d9cfc6] border-l border-[#3a302c] flex flex-col shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer Header */}
-        <div className="px-6 py-5 border-b border-[#0D0D0D]/12 flex items-center justify-between">
+        <div className="px-6 py-5 border-b border-[#3a302c] flex items-center justify-between">
           <div>
-            <h2 className="font-serif text-2xl font-semibold text-[#0D0D0D]">
+            <h2 className="font-serif text-2xl font-semibold text-[#f6efe6]">
               {step === 'confirmed' ? 'Order Sent' : 'Your Order List'}
             </h2>
-            <p className="text-[12px] text-[#574E45] mt-0.5">
+            <p className="text-[12px] text-[#b9aea4] mt-0.5">
               {RESTAURANT_INFO.addressLine1} · {RESTAURANT_INFO.phone}
             </p>
           </div>
@@ -167,7 +167,7 @@ export function OrderDrawer({
             type="button"
             onClick={handleCloseDrawer}
             aria-label="Close order drawer"
-            className="w-10 h-10 flex items-center justify-center text-[#574E45] hover:text-[#0D0D0D] transition-colors"
+            className="w-10 h-10 flex items-center justify-center text-[#b9aea4] hover:text-[#f6efe6] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -177,50 +177,50 @@ export function OrderDrawer({
         <div className="flex-1 overflow-y-auto px-6 py-6">
           {step === 'confirmed' && receipt ? (
             <div className="space-y-6">
-              <div className="p-5 bg-[#0D0D0D] text-[#FFFCEC] border border-[#0D0D0D]">
+              <div className="p-5 bg-[rgba(36,28,26,0.85)] text-[#d9cfc6] border border-[#3a302c]">
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-[#D99B38] text-[#0D0D0D] flex items-center justify-center shrink-0">
+                  <span className="w-8 h-8 rounded-full bg-[#e8b04a] text-[#1a1208] flex items-center justify-center shrink-0">
                     <Check className="w-4 h-4" strokeWidth={2.5} />
                   </span>
                   <div>
-                    <p className="text-[15px] font-semibold text-[#FFFCEC]">
+                    <p className="text-[15px] font-semibold text-[#f6efe6]">
                       Order Received
                     </p>
-                    <p className="text-[12px] text-[#EBB454]">Backyard Pizza Cafe</p>
+                    <p className="text-[12px] text-[#e8b04a]">Backyard Pizza Cafe</p>
                   </div>
                 </div>
-                <p className="mt-4 text-[14px] text-[#FFFCEC]/85 leading-relaxed">
-                  Thank you, <span className="text-[#FFFCEC] font-medium">{receipt.customerName}</span>!
+                <p className="mt-4 text-[14px] text-[#d9cfc6] leading-relaxed">
+                  Thank you, <span className="text-[#f6efe6] font-medium">{receipt.customerName}</span>!
                   Your order has been sent and we&apos;ll reach out shortly at{' '}
-                  <span className="font-mono text-[#FFFCEC]">{receipt.phone}</span>.
+                  <span className="font-mono text-[#f6efe6]">{receipt.phone}</span>.
                 </p>
               </div>
 
               <div>
-                <h3 className="text-[13px] font-medium text-[#574E45] mb-3">Order Summary</h3>
-                <div className="divide-y divide-[#0D0D0D]/12 border-t border-b border-[#0D0D0D]/12">
+                <h3 className="text-[13px] font-medium text-[#b9aea4] mb-3">Order Summary</h3>
+                <div className="divide-y divide-[#3a302c] border-t border-b border-[#3a302c]">
                   {receipt.items.map((entry) => (
                     <div key={entry.key} className="py-3 flex justify-between gap-4 text-[14px]">
                       <div>
-                        <p className="text-[#0D0D0D]">
-                          <span className="font-mono text-[#9A600D] tabular-nums mr-2">
+                        <p className="text-[#f6efe6]">
+                          <span className="font-mono text-[#e8b04a] tabular-nums mr-2">
                             {entry.quantity}×
                           </span>
                           {entry.item.name}
                         </p>
                         {entry.optionLabel && (
-                          <p className="text-[12px] text-[#574E45] mt-0.5">{entry.optionLabel}</p>
+                          <p className="text-[12px] text-[#b9aea4] mt-0.5">{entry.optionLabel}</p>
                         )}
                       </div>
-                      <span className="font-mono tabular-nums text-[#0D0D0D] shrink-0">
+                      <span className="font-mono tabular-nums text-[#f6efe6] shrink-0">
                         ${(entry.unitPrice * entry.quantity).toFixed(2)}
                       </span>
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 flex justify-between items-center text-[15px] font-semibold text-[#0D0D0D]">
+                <div className="mt-4 flex justify-between items-center text-[15px] font-semibold text-[#f6efe6]">
                   <span>Estimated Total</span>
-                  <span className="font-mono tabular-nums text-[#9A600D]">
+                  <span className="font-mono tabular-nums text-[#e8b04a]">
                     ${receipt.total.toFixed(2)}
                   </span>
                 </div>
@@ -228,15 +228,15 @@ export function OrderDrawer({
             </div>
           ) : items.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <ShoppingBag className="w-8 h-8 text-[#786D62] mb-4" strokeWidth={1.5} />
-              <h3 className="font-serif text-xl text-[#0D0D0D]">Your order list is empty</h3>
-              <p className="mt-2 text-[14px] text-[#574E45] max-w-[270px] leading-relaxed">
+              <ShoppingBag className="w-8 h-8 text-[#e8b04a] mb-4" strokeWidth={1.5} />
+              <h3 className="font-serif text-xl text-[#f6efe6]">Your order list is empty</h3>
+              <p className="mt-2 text-[14px] text-[#b9aea4] max-w-[270px] leading-relaxed">
                 Explore our 100% Halal 18-inch pizzas, Iskender Kebab, and Homemade Gyro (Doner).
               </p>
               <a
                 href="#menu"
                 onClick={handleCloseDrawer}
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#D99B38] hover:bg-[#EBB454] text-[#0D0D0D] text-[13px] font-semibold px-6 py-2.5 transition-colors"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#e8b04a] hover:bg-[#f0be62] text-[#1a1208] text-[13px] font-semibold px-6 py-2.5 transition-colors"
               >
                 <span>Browse Menu</span>
               </a>
@@ -244,49 +244,49 @@ export function OrderDrawer({
           ) : step === 'bag' ? (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <p className="text-[12px] text-[#574E45]">
+                <p className="text-[12px] text-[#b9aea4]">
                   Selected items ({items.reduce((acc, i) => acc + i.quantity, 0)})
                 </p>
                 <button
                   type="button"
                   onClick={onClearCart}
-                  className="text-[12px] font-medium text-[#9A600D] hover:underline"
+                  className="text-[12px] font-medium text-[#e8b04a] hover:underline"
                 >
                   Clear all
                 </button>
               </div>
-              <div className="divide-y divide-[#0D0D0D]/12">
+              <div className="divide-y divide-[#3a302c]">
                 {items.map((entry) => (
                   <div
                     key={entry.key}
                     className="py-4 first:pt-0 flex items-start justify-between gap-4"
                   >
                     <div className="min-w-0 flex-1">
-                      <p className="text-[15px] font-medium text-[#0D0D0D]">{entry.item.name}</p>
+                      <p className="text-[15px] font-medium text-[#f6efe6]">{entry.item.name}</p>
                       {entry.optionLabel && (
-                        <p className="text-[12px] text-[#574E45] mt-0.5">{entry.optionLabel}</p>
+                        <p className="text-[12px] text-[#b9aea4] mt-0.5">{entry.optionLabel}</p>
                       )}
                       {entry.notes && (
-                        <p className="text-[12px] text-[#9A600D] mt-1">Note: {entry.notes}</p>
+                        <p className="text-[12px] text-[#e8b04a] mt-1">Note: {entry.notes}</p>
                       )}
                       <div className="mt-3 flex items-center gap-3">
-                        <div className="inline-flex items-center border border-[#0D0D0D]/15 bg-white/75">
+                        <div className="inline-flex items-center border border-[#3a302c] bg-[rgba(0,0,0,0.35)]">
                           <button
                             type="button"
                             onClick={() => onUpdateQty(entry.key, -1)}
                             aria-label={`Decrease ${entry.item.name}`}
-                            className="w-8 h-8 flex items-center justify-center text-[#574E45] hover:text-[#0D0D0D]"
+                            className="w-8 h-8 flex items-center justify-center text-[#b9aea4] hover:text-[#f6efe6]"
                           >
                             <Minus className="w-3.5 h-3.5" />
                           </button>
-                          <span className="w-8 text-center font-mono text-[13px] tabular-nums text-[#0D0D0D]">
+                          <span className="w-8 text-center font-mono text-[13px] tabular-nums text-[#f6efe6]">
                             {entry.quantity}
                           </span>
                           <button
                             type="button"
                             onClick={() => onUpdateQty(entry.key, 1)}
                             aria-label={`Increase ${entry.item.name}`}
-                            className="w-8 h-8 flex items-center justify-center text-[#574E45] hover:text-[#0D0D0D]"
+                            className="w-8 h-8 flex items-center justify-center text-[#b9aea4] hover:text-[#f6efe6]"
                           >
                             <Plus className="w-3.5 h-3.5" />
                           </button>
@@ -295,13 +295,13 @@ export function OrderDrawer({
                           type="button"
                           onClick={() => onRemoveItem(entry.key)}
                           aria-label={`Remove ${entry.item.name}`}
-                          className="p-1.5 text-[#786D62] hover:text-[#0D0D0D] transition-colors"
+                          className="p-1.5 text-[#b9aea4] hover:text-[#f6efe6] transition-colors"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
-                    <span className="font-mono text-[14px] tabular-nums text-[#0D0D0D] shrink-0">
+                    <span className="font-mono text-[14px] tabular-nums text-[#e8b04a] shrink-0">
                       ${(entry.unitPrice * entry.quantity).toFixed(2)}
                     </span>
                   </div>
@@ -311,21 +311,21 @@ export function OrderDrawer({
           ) : (
             <form id="order-submit-form" onSubmit={handleOrderSubmit} className="space-y-4">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="font-serif text-lg text-[#0D0D0D]">Your Contact Details</h3>
+                <h3 className="font-serif text-lg text-[#f6efe6]">Your Contact Details</h3>
                 <button
                   type="button"
                   onClick={() => {
                     setErrorMessage('');
                     setStep('bag');
                   }}
-                  className="text-[12px] text-[#9A600D] font-medium hover:underline"
+                  className="text-[12px] text-[#e8b04a] font-medium hover:underline"
                 >
                   Edit items
                 </button>
               </div>
 
               <div>
-                <label htmlFor="order-name" className="block text-[13px] text-[#574E45] mb-1.5">
+                <label htmlFor="order-name" className="block text-[13px] text-[#d9cfc6] mb-1.5">
                   Name
                 </label>
                 <input
@@ -336,12 +336,12 @@ export function OrderDrawer({
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   placeholder="Your full name"
-                  className="w-full bg-white/75 border border-[#0D0D0D]/15 px-4 py-3 text-[14px] text-[#0D0D0D] placeholder:text-[#786D62] focus:outline-none focus:border-[#9A600D]"
+                  className="w-full bg-[rgba(0,0,0,0.35)] border border-[#3a302c] px-4 py-3 text-[14px] text-[#f6efe6] placeholder:text-[#8a7f78] focus:outline-none focus:border-[#e8b04a]"
                 />
               </div>
 
               <div>
-                <label htmlFor="order-phone" className="block text-[13px] text-[#574E45] mb-1.5">
+                <label htmlFor="order-phone" className="block text-[13px] text-[#d9cfc6] mb-1.5">
                   Phone
                 </label>
                 <input
@@ -352,12 +352,12 @@ export function OrderDrawer({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="(718) 555-0192"
-                  className="w-full bg-white/75 border border-[#0D0D0D]/15 px-4 py-3 text-[14px] text-[#0D0D0D] placeholder:text-[#786D62] focus:outline-none focus:border-[#9A600D]"
+                  className="w-full bg-[rgba(0,0,0,0.35)] border border-[#3a302c] px-4 py-3 text-[14px] text-[#f6efe6] placeholder:text-[#8a7f78] focus:outline-none focus:border-[#e8b04a]"
                 />
               </div>
 
               <div>
-                <label htmlFor="order-email" className="block text-[13px] text-[#574E45] mb-1.5">
+                <label htmlFor="order-email" className="block text-[13px] text-[#d9cfc6] mb-1.5">
                   Email
                 </label>
                 <input
@@ -368,14 +368,14 @@ export function OrderDrawer({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full bg-white/75 border border-[#0D0D0D]/15 px-4 py-3 text-[14px] text-[#0D0D0D] placeholder:text-[#786D62] focus:outline-none focus:border-[#9A600D]"
+                  className="w-full bg-[rgba(0,0,0,0.35)] border border-[#3a302c] px-4 py-3 text-[14px] text-[#f6efe6] placeholder:text-[#8a7f78] focus:outline-none focus:border-[#e8b04a]"
                 />
               </div>
 
               {errorMessage && (
                 <p
                   role="alert"
-                  className="p-3 border border-[#9A600D]/40 bg-[#9A600D]/10 text-[13px] text-[#9A600D] font-medium"
+                  className="p-3 border border-[#e8b04a]/40 bg-[rgba(0,0,0,0.35)] text-[13px] text-[#e8b04a] font-medium"
                 >
                   {errorMessage}
                 </p>
@@ -386,30 +386,30 @@ export function OrderDrawer({
 
         {/* Drawer Footer */}
         {step === 'confirmed' ? (
-          <div className="p-6 border-t border-[#0D0D0D]/12 bg-[#FFFCEC]">
+          <div className="p-6 border-t border-[#3a302c] bg-[#1a1413]">
             <button
               type="button"
               onClick={handleCloseDrawer}
-              className="w-full rounded-full bg-[#0D0D0D] hover:bg-[#9A600D] text-[#FFFCEC] font-semibold text-[13px] tracking-[0.06em] uppercase py-3.5 transition-colors"
+              className="w-full rounded-full bg-transparent hover:bg-[#e8b04a] border border-[#4a3f3a] hover:border-[#e8b04a] text-[#f6efe6] hover:text-[#1a1208] font-semibold text-[13px] tracking-[0.06em] uppercase py-3.5 transition-colors"
             >
               Return to Menu
             </button>
           </div>
         ) : (
           items.length > 0 && (
-            <div className="p-6 border-t border-[#0D0D0D]/12 bg-[#FFFCEC] space-y-3">
+            <div className="p-6 border-t border-[#3a302c] bg-[#1a1413] space-y-3">
               <div className="space-y-1.5 text-[13px]">
-                <div className="flex justify-between text-[#574E45]">
+                <div className="flex justify-between text-[#b9aea4]">
                   <span>Estimated Subtotal</span>
-                  <span className="font-mono tabular-nums">${subtotal.toFixed(2)}</span>
+                  <span className="font-mono tabular-nums text-[#d9cfc6]">${subtotal.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between text-[#574E45]">
+                <div className="flex justify-between text-[#b9aea4]">
                   <span>Est. NY Sales Tax</span>
-                  <span className="font-mono tabular-nums">${tax.toFixed(2)}</span>
+                  <span className="font-mono tabular-nums text-[#d9cfc6]">${tax.toFixed(2)}</span>
                 </div>
-                <div className="pt-2.5 mt-2.5 border-t border-[#0D0D0D]/12 flex justify-between text-[15px] font-semibold text-[#0D0D0D]">
+                <div className="pt-2.5 mt-2.5 border-t border-[#3a302c] flex justify-between text-[15px] font-semibold text-[#f6efe6]">
                   <span>Estimated Total</span>
-                  <span className="font-mono tabular-nums text-[#9A600D]">${total.toFixed(2)}</span>
+                  <span className="font-mono tabular-nums text-[#e8b04a]">${total.toFixed(2)}</span>
                 </div>
               </div>
 
@@ -420,7 +420,7 @@ export function OrderDrawer({
                     setErrorMessage('');
                     setStep('checkout');
                   }}
-                  className="w-full mt-2 rounded-full bg-[#D99B38] hover:bg-[#EBB454] text-[#0D0D0D] font-semibold text-[13px] tracking-[0.08em] uppercase py-3.5 transition-colors"
+                  className="w-full mt-2 rounded-full bg-[#e8b04a] hover:bg-[#f0be62] text-[#1a1208] font-semibold text-[13px] tracking-[0.08em] uppercase py-3.5 transition-colors"
                 >
                   Proceed to Order
                 </button>
@@ -429,7 +429,7 @@ export function OrderDrawer({
                   type="submit"
                   form="order-submit-form"
                   disabled={submitting}
-                  className="w-full mt-2 rounded-full bg-[#D99B38] hover:bg-[#EBB454] disabled:opacity-60 text-[#0D0D0D] font-semibold text-[13px] tracking-[0.08em] uppercase py-3.5 transition-colors"
+                  className="w-full mt-2 rounded-full bg-[#e8b04a] hover:bg-[#f0be62] disabled:opacity-60 text-[#1a1208] font-semibold text-[13px] tracking-[0.08em] uppercase py-3.5 transition-colors"
                 >
                   {submitting ? 'Sending Order...' : `Send Order · $${total.toFixed(2)}`}
                 </button>

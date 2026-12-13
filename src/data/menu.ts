@@ -40,11 +40,11 @@ export const RESTAURANT_INFO = {
   neighborhood: 'Sheepshead Bay, Brooklyn',
   phone: '(718) 400-0404',
   phoneHref: 'tel:+17184000404',
-  hoursShort: 'Daily 10:30 AM – 11:00 PM',
+  hoursShort: 'Daily 11:00 AM – 1:00 AM',
   hoursDetail: [
-    { days: 'Monday – Thursday', hours: '10:30 AM – 11:00 PM' },
-    { days: 'Friday – Saturday', hours: '10:30 AM – 11:00 PM' },
-    { days: 'Sunday', hours: '10:30 AM – 11:00 PM' },
+    { days: 'Monday – Thursday', hours: '11:00 AM – 1:00 AM' },
+    { days: 'Friday – Saturday', hours: '11:00 AM – 1:00 AM' },
+    { days: 'Sunday', hours: '11:00 AM – 1:00 AM' },
   ],
   taxRate: 0.08875,
 };

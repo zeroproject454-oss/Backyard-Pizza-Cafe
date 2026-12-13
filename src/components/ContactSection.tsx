@@ -53,40 +53,49 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      data-surface="cream"
-      className="py-20 lg:py-24 bg-[#FFFCEC] text-[#0D0D0D] border-b border-[#0D0D0D]/12 scroll-mt-[72px] md:pl-[176px] lg:pl-[192px]"
+      data-surface="dark"
+      className="relative py-20 lg:py-24 bg-[#1a1413] text-[#d9cfc6] scroll-mt-[72px] md:pl-[176px] lg:pl-[192px] overflow-hidden"
     >
-      <div className="max-w-[1360px] mx-auto px-6 lg:px-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 65% 65% at 50% 50%, rgba(74, 20, 20, 0.25) 0%, rgba(26, 20, 19, 0) 72%)',
+        }}
+      />
+
+      <div className="relative z-10 max-w-[1360px] mx-auto px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Editorial Contact Info */}
           <div className="lg:col-span-5">
-            <p className="text-[13px] font-semibold text-[#9A600D]">05. Contact</p>
-            <h2 className="mt-2 font-serif text-[34px] sm:text-[42px] font-semibold leading-[1.08] tracking-[-0.02em] text-[#0D0D0D]">
+            <p className="text-[13px] font-semibold text-[#e8b04a]">05. Contact</p>
+            <h2 className="mt-2 font-serif text-[34px] sm:text-[42px] font-semibold leading-[1.08] tracking-[-0.02em] text-[#f6efe6]">
               Send Us a Message.
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.72] text-[#574E45] max-w-[42ch]">
+            <p className="mt-4 text-[15px] leading-[1.72] text-[#d9cfc6] max-w-[42ch]">
               Questions about our menu, family tables in the backyard, or group orders? Send a note
               and our team at Avenue Z will reply shortly.
             </p>
 
-            <div className="mt-8 pt-6 border-t border-[#0D0D0D]/12 space-y-4 text-[14px]">
+            <div className="mt-8 pt-6 border-t border-[#3a302c] space-y-4 text-[14px]">
               <div>
-                <p className="text-[12px] text-[#786D62]">Address</p>
-                <p className="mt-1 font-medium text-[#0D0D0D]">
+                <p className="text-[12px] text-[#b9aea4]">Address</p>
+                <p className="mt-1 font-medium text-[#f6efe6]">
                   {RESTAURANT_INFO.addressLine1}, {RESTAURANT_INFO.addressLine2}
                 </p>
               </div>
               <div>
-                <p className="text-[12px] text-[#786D62]">Phone</p>
-                <p className="mt-1 font-mono tabular-nums font-medium text-[#9A600D]">
+                <p className="text-[12px] text-[#b9aea4]">Phone</p>
+                <p className="mt-1 font-mono tabular-nums font-medium text-[#e8b04a]">
                   <a href={RESTAURANT_INFO.phoneHref} className="hover:underline">
                     {RESTAURANT_INFO.phone}
                   </a>
                 </p>
               </div>
               <div>
-                <p className="text-[12px] text-[#786D62]">Hours</p>
-                <p className="mt-1 font-mono tabular-nums text-[13px] text-[#0D0D0D]">
+                <p className="text-[12px] text-[#b9aea4]">Hours</p>
+                <p className="mt-1 font-mono tabular-nums text-[13px] text-[#f6efe6]">
                   {RESTAURANT_INFO.hoursShort}
                 </p>
               </div>
@@ -97,13 +106,13 @@ export function ContactSection() {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="p-6 sm:p-8 lg:p-10 bg-[#0D0D0D] text-[#FFFCEC] border border-[#0D0D0D]"
+              className="p-6 sm:p-8 lg:p-10 bg-[rgba(36,28,26,0.85)] text-[#d9cfc6] border border-[#3a302c]"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-[13px] font-medium text-[#FFFCEC]/85 mb-2"
+                    className="block text-[13px] font-medium text-[#d9cfc6] mb-2"
                   >
                     Name
                   </label>
@@ -115,14 +124,14 @@ export function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full bg-[#141312] border border-[#FFFCEC]/20 px-4 py-3 text-[14px] text-[#FFFCEC] placeholder:text-[#FFFCEC]/40 focus:outline-none focus:border-[#D99B38] transition-colors"
+                    className="w-full bg-[rgba(0,0,0,0.35)] border border-[#3a302c] px-4 py-3 text-[14px] text-[#f6efe6] placeholder:text-[#8a7f78] focus:outline-none focus:border-[#e8b04a] transition-colors"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="block text-[13px] font-medium text-[#FFFCEC]/85 mb-2"
+                    className="block text-[13px] font-medium text-[#d9cfc6] mb-2"
                   >
                     Phone
                   </label>
@@ -134,7 +143,7 @@ export function ContactSection() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="(718) 555-0192"
-                    className="w-full bg-[#141312] border border-[#FFFCEC]/20 px-4 py-3 text-[14px] text-[#FFFCEC] placeholder:text-[#FFFCEC]/40 focus:outline-none focus:border-[#D99B38] transition-colors"
+                    className="w-full bg-[rgba(0,0,0,0.35)] border border-[#3a302c] px-4 py-3 text-[14px] text-[#f6efe6] placeholder:text-[#8a7f78] focus:outline-none focus:border-[#e8b04a] transition-colors"
                   />
                 </div>
               </div>
@@ -142,7 +151,7 @@ export function ContactSection() {
               <div className="mt-5">
                 <label
                   htmlFor="contact-email"
-                  className="block text-[13px] font-medium text-[#FFFCEC]/85 mb-2"
+                  className="block text-[13px] font-medium text-[#d9cfc6] mb-2"
                 >
                   Email
                 </label>
@@ -154,14 +163,14 @@ export function ContactSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full bg-[#141312] border border-[#FFFCEC]/20 px-4 py-3 text-[14px] text-[#FFFCEC] placeholder:text-[#FFFCEC]/40 focus:outline-none focus:border-[#D99B38] transition-colors"
+                  className="w-full bg-[rgba(0,0,0,0.35)] border border-[#3a302c] px-4 py-3 text-[14px] text-[#f6efe6] placeholder:text-[#8a7f78] focus:outline-none focus:border-[#e8b04a] transition-colors"
                 />
               </div>
 
               <div className="mt-5">
                 <label
                   htmlFor="contact-message"
-                  className="block text-[13px] font-medium text-[#FFFCEC]/85 mb-2"
+                  className="block text-[13px] font-medium text-[#d9cfc6] mb-2"
                 >
                   Message
                 </label>
@@ -173,7 +182,7 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="How can we help?"
-                  className="w-full bg-[#141312] border border-[#FFFCEC]/20 px-4 py-3 text-[14px] text-[#FFFCEC] placeholder:text-[#FFFCEC]/40 focus:outline-none focus:border-[#D99B38] transition-colors resize-y"
+                  className="w-full bg-[rgba(0,0,0,0.35)] border border-[#3a302c] px-4 py-3 text-[14px] text-[#f6efe6] placeholder:text-[#8a7f78] focus:outline-none focus:border-[#e8b04a] transition-colors resize-y"
                 />
               </div>
 
@@ -181,9 +190,9 @@ export function ContactSection() {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="mt-5 p-4 border border-[#D99B38]/60 bg-[#D99B38]/12 flex items-center gap-3 text-[14px] text-[#FFFCEC]"
+                  className="mt-5 p-4 border border-[#e8b04a]/60 bg-[#e8b04a]/12 flex items-center gap-3 text-[14px] text-[#f6efe6]"
                 >
-                  <Check className="w-4 h-4 text-[#EBB454] shrink-0" strokeWidth={2.5} />
+                  <Check className="w-4 h-4 text-[#e8b04a] shrink-0" strokeWidth={2.5} />
                   <span>Thank you! We&apos;ll get back to you soon.</span>
                 </div>
               )}
@@ -191,7 +200,7 @@ export function ContactSection() {
               {status === 'error' && (
                 <div
                   role="alert"
-                  className="mt-5 p-4 border border-[#EBB454]/60 bg-[#1A1612] text-[14px] text-[#EBB454]"
+                  className="mt-5 p-4 border border-[#e8b04a]/60 bg-[rgba(0,0,0,0.35)] text-[14px] text-[#e8b04a]"
                 >
                   Something went wrong, please try again.
                 </div>
@@ -201,7 +210,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#D99B38] hover:bg-[#EBB454] disabled:opacity-60 text-[#0D0D0D] font-semibold text-[13px] tracking-[0.08em] uppercase px-8 py-3 min-h-[44px] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFFCEC]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#e8b04a] hover:bg-[#f0be62] disabled:opacity-60 text-[#1a1208] font-semibold text-[13px] tracking-[0.08em] uppercase px-8 py-3 min-h-[44px] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8b04a]"
                 >
                   <span>{status === 'submitting' ? 'Sending...' : 'Send'}</span>
                   <Send className="w-3.5 h-3.5" />
