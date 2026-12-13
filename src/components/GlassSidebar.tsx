@@ -6,7 +6,6 @@ export const NAV_LINKS = [
   { label: 'Signatures', href: '#signature-pies', id: 'signature-pies' },
   { label: 'Menu', href: '#menu', id: 'menu' },
   { label: 'Our Backyard', href: '#backyard', id: 'backyard' },
-  { label: 'Visit', href: '#visit', id: 'visit' },
   { label: 'Contact', href: '#contact', id: 'contact' },
 ] as const;
 
